@@ -6,7 +6,7 @@ const LandingPage = () => {
 	const links = [
 		{ name: 'Discord', url: 'https://discord.gg/nRc9Zu9pxD' },
 		{ name: 'Facebook Grupp', url: 'https://www.facebook.com/groups/900309103054881/' },
-		{ name: 'Instagram', url: 'https://instagram.com/exempel' },
+		{ name: 'Instagram', url: 'https://instagram.com/darkage_nkpg' },
 		{ name: 'Sverok eBas', url: 'https://ebas.sverok.se/blimedlem/27812' },
 	];
 	
