@@ -1,0 +1,41 @@
+# Builds the website and puts the finished files under Releases ("live"),
+# where the web server for www.darkage.nu picks them up.
+# Pull requests are only built, as a test. Nothing is published from them.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Only allows access to this repo; needed to update the release.
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          tar -czf site.tar.gz -C out .
+
+      - name: Publish
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view live > /dev/null 2>&1 || gh release create live --title "Live website" --notes "The latest build of the website. Updated automatically on every push to main."
+          gh release upload live site.tar.gz --clobber
